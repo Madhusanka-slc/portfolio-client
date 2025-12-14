@@ -1,0 +1,34 @@
+import React from "react";
+
+const ExperienceCard = ({ experience, onClick }) => {
+  return (
+    <div
+      onClick={onClick}
+      className="cursor-pointer rounded-lg overflow-hidden border border-gray-700 hover:shadow-2xl hover:border-gray-400 transition-all duration-300 bg-[#2e2e33] group"
+    >
+      {experience.imageUrl && (
+        <img
+          src={experience.imageUrl}
+          alt={experience.title}
+          className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = "https://placehold.co/600x400/4A5568/A0AEC0?text=Image+Error";
+          }}
+        />
+      )}
+
+      <div className="p-5">
+        <h3 className="text-xl sm:text-2xl font-semibold text-gray-100 group-hover:text-gray-100 transition-colors duration-300 mb-1">
+          {experience.title}
+        </h3>
+        <p className="text-gray-400 text-sm sm:text-base mb-1">
+          <span className="font-medium">{experience.company}</span> &middot; {experience.location}
+        </p>
+        <p className="text-gray-500 text-sm sm:text-base">{experience.date}</p>
+      </div>
+    </div>
+  );
+};
+
+export default ExperienceCard;
